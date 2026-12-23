@@ -59,6 +59,68 @@ table {
   height: 504px;
 }
 
+/* 메인 화면의 카테고리별 캐릭터 */
+.area {
+  overflow: hidden;
+}
+
+/* 같은 그림 두 장을 겹쳐, 위의 그림이 실루엣이 되면 아래 그림이 옅게 비치게 한다 */
+.character {
+  display: inline-block;
+  position: relative;
+}
+
+.character img {
+  display: block;
+  width: 100%;
+  transition: transform 0.3s, filter 0.3s, opacity 0.3s;
+}
+
+.character-main {
+  position: relative;
+  filter: brightness(1) invert(0);
+}
+
+.character .character-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.character-title {
+  position: relative;
+}
+
+/* 마우스를 쓰는 기기에서만 동작. 시작은 1초, 복귀는 위의 0.3초 */
+@media (hover: hover) {
+  .menu-row:has(.area:hover) .character img {
+    transition-duration: 1s;
+  }
+
+  /* 선택한 캐릭터는 천천히 확대 */
+  .area:hover .character img {
+    transform: scale(1.1);
+  }
+
+  /* 나머지 캐릭터는 흰 실루엣으로 전환 */
+  .menu-row:has(.area:hover) .area:not(:hover) .character-main {
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+  }
+
+  .menu-row:has(.area:hover) .area:not(:hover) .character-ghost {
+    opacity: 0.7;
+  }
+}
+
+/* 기기에서 동작 줄이기를 설정한 경우 */
+@media (prefers-reduced-motion: reduce) {
+  .character img {
+    transition: none;
+  }
+}
+
 /* 하단부 콘텐츠 */
 footer {
   width: 100%;
