@@ -88,6 +88,29 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+    // 모바일에서 좌우로 밀어서 이동
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    track.addEventListener("touchstart", function (e) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    track.addEventListener("touchend", function (e) {
+
+        const moveX = e.changedTouches[0].clientX - touchStartX;
+        const moveY = e.changedTouches[0].clientY - touchStartY;
+
+        // 짧게 움직였거나 위아래로 스크롤한 경우는 무시
+        if (Math.abs(moveX) < 40 || Math.abs(moveX) < Math.abs(moveY)) {
+            return;
+        }
+
+        (moveX < 0 ? nextButton : prevButton).click();
+    });
+
+
     // 자동 슬라이드
     setInterval(function () {
 

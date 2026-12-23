@@ -1,6 +1,6 @@
 // 작품 목록 페이지: list.html?category=상위분류&tab=하위분류
 
-function createListCell(work) {
+function createListCell(work, index) {
 
     const cell = document.createElement("td");
     const link = document.createElement("a");
@@ -9,7 +9,7 @@ function createListCell(work) {
     title.textContent = work.title;
 
     link.href = getWorkUrl(work);
-    link.append(createImage(work.cover, "40%"), document.createElement("br"), title);
+    link.append(createImage(work.cover, "40%", index), document.createElement("br"), title);
 
     cell.className = "work-item";
     cell.append(link);
@@ -20,13 +20,14 @@ function createListCell(work) {
 
 function renderList(works, columns) {
 
+    const cells = works.map(createListCell);
     const rows = [];
 
-    for (let i = 0; i < works.length; i += columns) {
+    for (let i = 0; i < cells.length; i += columns) {
 
         const row = document.createElement("tr");
 
-        row.append(...works.slice(i, i + columns).map(createListCell));
+        row.append(...cells.slice(i, i + columns));
         rows.push(row);
     }
 

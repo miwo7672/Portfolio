@@ -2,6 +2,9 @@
 
 const SITE_TITLE = "Miwo`s PortFolio";
 
+// 페이지를 열자마자 불러올 이미지 수
+const EAGER_IMAGE_COUNT = 4;
+
 // 상위 분류별 탭 메뉴. 탭 순서와 목록의 한 줄당 작품 수를 정한다.
 const CATEGORIES = {
     cartoon: {
@@ -70,10 +73,14 @@ function getWorkUrl(work) {
 }
 
 
-function createImage(fileName, width) {
+// index: 화면에 놓이는 순서. 처음 보이는 이미지는 바로, 나머지는 가까워질 때 불러온다.
+function createImage(fileName, width, index) {
 
     const image = document.createElement("img");
 
+    // loading은 src보다 먼저 지정해야 적용된다.
+    image.loading = index < EAGER_IMAGE_COUNT ? "eager" : "lazy";
+    image.className = "work-image";
     image.src = `images/${fileName}`;
     image.setAttribute("width", width);
 

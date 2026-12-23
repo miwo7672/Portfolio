@@ -7,7 +7,7 @@ function renderWork(work) {
     document.querySelector("#title").textContent = work.title;
     document.querySelector("#date").textContent = work.date;
     document.querySelector("#pages").append(
-        ...getPageImages(work).map((fileName) => createImage(fileName, "60%"))
+        ...getPageImages(work).map((fileName, index) => createImage(fileName, "60%", index))
     );
 
     document.querySelector("#work").hidden = false;
