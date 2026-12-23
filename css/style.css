@@ -49,6 +49,16 @@ table {
   background-color: gray;
 }
 
+/* 작품 목록의 개별 작품 */
+.work-item {
+  padding: 24px 0;
+}
+
+/* 표시할 작품이 없을 때의 안내 영역 */
+.message {
+  height: 504px;
+}
+
 /* 하단부 콘텐츠 */
 footer {
   width: 100%;
